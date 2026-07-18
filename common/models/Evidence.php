@@ -128,4 +128,8 @@ class Evidence extends \yii\db\ActiveRecord
     {
         $this->status = self::STATUS_DESTROYED;
     }
+    public function getCollectedBy() // <-- Gii names it after the column
+{
+    return $this->hasOne(Officers::class, ['id' => 'collected_by']);
+}
 }

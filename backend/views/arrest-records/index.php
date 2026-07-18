@@ -18,33 +18,63 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Arrest Records', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Create Arrest Records', ['create'], ['class' => 'btn btn-primary']) ?>
     </p>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+    <div class="card border-0 shadow-sm p-4">
+        <?= GridView::widget([
+            'dataProvider' => $dataProvider,
+            'filterModel' => $searchModel,
+            'tableOptions' => ['class' => 'table table-hover align-middle'],
+            'headerRowOptions' => ['class' => 'table-light text-secondary small text-uppercase fw-semibold'],
+            'columns' => [
+                ['class' => 'yii\grid\SerialColumn'],
 
-    <?= GridView::widget([
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'columns' => [
-            ['class' => 'yii\grid\SerialColumn'],
+                [
+                    'attribute' => 'criminal_id',
+                    'label' => 'Arrested Person',
+                    'value' => function ($model) {
+                        return $model->criminal ? $model->criminal->first_name . ' ' . $model->criminal->last_name : 'Unknown';
+                    },
+                ],
+                [
+                    'attribute' => 'officer_id',
+                    'label' => 'Arresting Officer',
+                    'value' => function ($model) {
+                        return $model->officer ? $model->officer->first_name . ' ' . $model->officer->last_name : 'Unknown';
+                    },
+                ],
+                [
+                    'attribute' => 'case_id',
+                    'label' => 'Linked Case',
+                    'value' => function ($model) {
+                        return $model->case ? $model->case->case_number : 'No Linked Case';
+                    },
+                ],
+                'charges:ntext',
+                'arrest_date:date',
+                'location',
 
-            'id',
-            'criminal_id',
-            'officer_id',
-            'case_id',
-            'charges:ntext',
-            //'arrest_date',
-            //'location',
-            //'notes:ntext',
-            [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, ArrestRecords $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'id' => $model->id]);
-                 }
+                [
+            'class' => 'yii\grid\ActionColumn',
+            'header' => 'Actions',
+            'headerOptions' => ['style' => 'width: 100px;'],
+            'template' => '{view} {update} {delete}',
+            // This makes the icons look like professional buttons
+            'buttons' => [
+                'view' => function($url, $model) {
+                    return \yii\helpers\Html::a('👁️', $url, ['class' => 'btn btn-sm btn-outline-primary']);
+                },
+                'update' => function($url, $model) {
+                    return \yii\helpers\Html::a('✏️', $url, ['class' => 'btn btn-sm btn-outline-warning mx-1']);
+                },
+                'delete' => function($url, $model) {
+                    return \yii\helpers\Html::a('🗑️', $url, ['class' => 'btn btn-sm btn-outline-danger', 'data-method' => 'post']);
+                },
             ],
         ],
-    ]); ?>
-
+            ],
+        ]); ?>
+    </div>
 
 </div>

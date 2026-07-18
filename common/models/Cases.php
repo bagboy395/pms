@@ -243,4 +243,15 @@ class Cases extends \yii\db\ActiveRecord
     {
         $this->priority = self::PRIORITY_HIGH;
     }
+
+    /**
+ * Gets query for [[Criminal]].
+ * This links the criminal_id in your Cases table to the id in the Criminals table.
+ *
+ * @return \yii\db\ActiveQuery
+ */
+public function getCriminal()
+{
+    return $this->hasOne(Criminals::class, ['id' => 'criminal_id']);
+}
 }

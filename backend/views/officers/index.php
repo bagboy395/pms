@@ -18,35 +18,53 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Officers', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Create Officers', ['create'], ['class' => 'btn btn-primary']) ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
 
-    <?= GridView::widget([
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'columns' => [
-            ['class' => 'yii\grid\SerialColumn'],
-
-            'id',
-            'user_id',
-            'station_id',
-            'badge_number',
-            'rank',
-            //'first_name',
-            //'last_name',
-            //'phone',
-            //'status',
-            //'hire_date',
-            [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, Officers $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'id' => $model->id]);
-                 }
+    <div class="card border-0 shadow-sm p-4">
+     
+    <?= \yii\grid\GridView::widget([
+    'dataProvider' => $dataProvider,
+    'filterModel' => $searchModel,
+    'tableOptions' => ['class' => 'table table-hover table-striped align-middle'], // Added Bootstrap classes
+    'summaryOptions' => ['class' => 'text-muted mb-3'], // Styling the summary text
+    'columns' => [
+        ['class' => 'yii\grid\SerialColumn'],
+        'badge_number',
+         [
+                'attribute' => 'user_id',
+                'label' => 'Officer Name',
+                'value' => 'user.name', //pulls the 'name' field from the linked user table 
+            ],
+        [
+                'attribute' => 'station_id',
+                'label' => 'Assigned Station',
+                'value' => 'station.name',  //pulls the 'name' field from the linked station table
+            ],
+        'rank',
+        [
+            'class' => 'yii\grid\ActionColumn',
+            'header' => 'Actions',
+            'headerOptions' => ['style' => 'width: 100px;'],
+            'template' => '{view} {update} {delete}',
+            // This makes the icons look like professional buttons
+            'buttons' => [
+                'view' => function($url, $model) {
+                    return \yii\helpers\Html::a('👁️', $url, ['class' => 'btn btn-sm btn-outline-primary']);
+                },
+                'update' => function($url, $model) {
+                    return \yii\helpers\Html::a('✏️', $url, ['class' => 'btn btn-sm btn-outline-warning mx-1']);
+                },
+                'delete' => function($url, $model) {
+                    return \yii\helpers\Html::a('🗑️', $url, ['class' => 'btn btn-sm btn-outline-danger', 'data-method' => 'post']);
+                },
             ],
         ],
-    ]); ?>
+    ],
+]); ?>
+    </div>
 
 
 </div>

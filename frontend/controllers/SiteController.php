@@ -153,19 +153,25 @@ class SiteController extends Controller
      *
      * @return mixed
      */
-    public function actionSignup()
-    {
-        $model = new SignupForm();
-        if ($model->load(Yii::$app->request->post()) && $model->signup()) {
-            Yii::$app->session->setFlash('success', 'Thank you for registration. Please check your inbox for verification email.');
-            return $this->goHome();
-        }
+ public function actionSignup()
+{
+    $model = new \frontend\models\SignupForm();
 
-        return $this->render('signup', [
-            'model' => $model,
-        ]);
+    if ($model->load(Yii::$app->request->post())) {
+        if ($user = $model->signup()) {
+            Yii::$app->session->setFlash('success', 'Account created successfully!');
+            return $this->redirect(['site/login']);
+        } else {
+            // If it fails, we show the errors so you aren't guessing
+            $errors = json_encode($model->getErrors());
+            Yii::$app->session->setFlash('error', 'Signup failed: ' . $errors);
+        }
     }
 
+    return $this->render('signup', [
+        'model' => $model,
+    ]);
+}
     /**
      * Requests password reset.
      *
@@ -258,14 +264,24 @@ class SiteController extends Controller
             'model' => $model
         ]);
     }
-    public function actionComplaint(){
-        $model = new \common\models\Complaints();
-        if($model->load(Yii::$app->request->post()) && $model->save()){
-            Yii::$app->session->setFlash('success','Complaint Submitted successfully!');
-            return $this->redirect(['site/track']);
+    public function actionComplaint()
+{
+    $model = new \common\models\Complaints();
+
+    if ($model->load(Yii::$app->request->post())) {
+        // Automatically default status so users don't have to define it!
+        $model->status = 'pending';
+        
+        if ($model->save()) {
+            Yii::$app->session->setFlash('success', 'Thank you. Your complaint has been submitted.');
+            return $this->redirect(['index']);
         }
-        return $this->render('Complaint',['model'=>$model]);
     }
+
+    return $this->render('complaint', [
+        'model' => $model,
+    ]);
+}
 
     public function actionTrack(){
         $complaint=null;

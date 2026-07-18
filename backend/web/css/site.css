@@ -88,3 +88,76 @@ a.desc:after {
 .nav > li > form > button.logout:focus {
     outline: none;
 }
+body {
+    background-color: #f4f6f9;
+}
+
+.navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    color: #2563eb !important;
+    font-weight: 600;
+}
+
+.sidebar {
+    background-color: #ffffff !important;
+    border-right: 1px solid #e5e7eb;
+}
+
+
+.sidebar .nav-link:hover {
+    background-color: #eff6ff;
+    color: #2563eb !important;
+}
+
+
+
+.card {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar styling */
+.sidebar {
+    background-color: #f8f9fa; /* Very light grey, looks professional */
+    border-right: 1px solid #e0e0e0; /* Subtle line to separate it */
+    padding-top: 20px;
+}
+
+/* Make links look like clickable buttons */
+.sidebar .nav-link {
+    color: #333;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+/* Active state highlight */
+.sidebar .nav-link.active {
+    background-color: #0d6efd !important; /* Your brand blue */
+    color: white !important;
+    font-weight: 700;
+}
+
+/* This ensures your content always clears the fixed navbar */
+body {
+    padding-top: 20px; 
+}
+
+/* This adds the breathing room between sidebar and content */
+.col-12.col-md-10 {
+    padding-left: 30px; /* Space between sidebar and dashboard */
+    padding-right: 30px;
+}

@@ -25,15 +25,31 @@ AppAsset::register($this);
 <body class="d-flex flex-column h-100">
 <?php $this->beginBody() ?>
 
+
+//signup session flash message
+<?php foreach (Yii::$app->session->getAllFlashes() as $key => $message): ?>
+    <div class="alert alert-<?= $key ?> alert-dismissible fade show" role="alert">
+        <?= $message ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<?php endforeach; ?>
+
+
 <header>
     <?php
-    NavBar::begin([
-        'brandLabel' => Yii::$app->name,
-        'brandUrl' => Yii::$app->homeUrl,
-        'options' => [
-            'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top',
-        ],
-    ]);
+     // changing header color and adding brand P logo
+
+NavBar::begin([
+    // Use your white logo icon here
+    'brandLabel' => Html::img('@web/P shield white two.png', ['alt' => 'PMS Logo', 'style' => 'height:66px; width:66px;']),
+    'brandUrl' => Yii::$app->homeUrl,
+    'options' => [
+        // 'bg-dark' makes it match the dark hero section
+        'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top', 
+    ],
+]);
+
+
     $menuItems = [
         ['label' => 'About', 'url' => ['/site/about']],
         ['label' => 'Contact', 'url' => ['/site/contact']],

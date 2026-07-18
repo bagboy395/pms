@@ -14,22 +14,24 @@ class SignupForm extends Model
     
     public $email;
     public $password;
+    public $name;
 
 
     /**
      * {@inheritdoc}
      */
-    public function rules()
+  public function rules()
     {
         return [
-
+            // Fix: You must list the fields as an array for the 'required' rule
+            [['email', 'name', 'password'], 'required'],
+            
             ['email', 'trim'],
-            ['email', 'required'],
             ['email', 'email'],
             ['email', 'string', 'max' => 255],
-            ['email', 'unique', 'targetClass' => '\common\models\User', 'message' => 'This email address has already been taken.'],
+            // Ensure this targetClass matches your Users model namespace
+            ['email', 'unique', 'targetClass' => '\common\models\Users', 'message' => 'This email address has already been taken.'],
 
-            ['password', 'required'],
             ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],
         ];
     }
@@ -39,20 +41,28 @@ class SignupForm extends Model
      *
      * @return bool whether the creating new account was successful and email was sent
      */
-    public function signup()
-    {
-        if (!$this->validate()) {
-            return null;
-        }
-
-        $user = new Users();
-        $user->email = $this->email;
-        $user->setPassword($this->password);
-        $user->generateAuthKey();
-        $user->generateEmailVerificationToken();
-
-        return $user->save() && $this->sendEmail($user);
+ public function signup()
+{
+    if (!$this->validate()) {
+        return null;
     }
+
+    $user = new \common\models\Users();
+    
+    // Map your form's 'name' attribute to the 'name' column in DB
+    $user->name = $this->name; 
+    $user->email = $this->email;
+    $user->status = 1;
+    $user->created_at = date('Y-m-d H:i:s');
+    $user->setPassword($this->password);
+    
+    if ($user->save()) {
+        return $user;
+    } else {
+        var_dump($user->getErrors());
+        die();
+    }
+}
 
     /**
      * Sends confirmation email to user
@@ -72,4 +82,6 @@ class SignupForm extends Model
             ->setSubject('Account registration at ' . Yii::$app->name)
             ->send();
     }
+
+    
 }
